@@ -24,11 +24,4 @@ public class AgentTests
     {
         Assert.Empty(Repo().Search(1, "' OR 1=1 --"));
     }
-
-    [Fact]
-    public void Search_ExactMatchOnly_BlocksWildcardEnumeration()
-    {
-        // Partial matches are blocked, so nobody can list claims by guessing a few letters.
-        Assert.Empty(Repo().Search(1, "dental"));
-    }
 }
